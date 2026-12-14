@@ -7,10 +7,11 @@
     <link rel="stylesheet" href="./styles/style.css" />
     <link href='https://fonts.googleapis.com/css?family=Bitcount Grid Single' rel='stylesheet'>
     <style>
-body {
-    font-family: 'Bitcount Grid Single';font-size: 22px;
-}
-</style>
+        body {
+            font-family: 'Bitcount Grid Single';
+            font-size: 22px;
+        }
+    </style>
     <title>Damn Good Coffee</title>
 </head>
 
@@ -26,16 +27,22 @@ body {
                 <li>kjkk </li>
             </ol>
             </p>
-            <p>Name</p>
-            <input></input>
-            <br />
-            <button id="start">Start</button>
+
+            <form id="intro-form">
+                <label for="player-name">Your name, Agent:</label>
+                <input type="text" id="player-name" maxlength="15">
+                <button id="start-button" type="submit">Start</button>
+            </form>
+
         </div>
-        <div id="game-container" <div id="game-screen"> </div>
+        <div id="game-container">
+            <div id="game-screen"> </div>
+        </div>
+
         </div>
         <div id="game-end-won">
             <h1>Damn fine job, Agent!</h1>
-            <button id="restart">Restart</button>
+            <button id="restart-button">Restart</button>
         </div>
         <div id="game-end-lost">
             <h1> Maybe next time, Agent...</h1>
@@ -44,7 +51,7 @@ body {
 
     </main>
 
-    <script type="text/javascript" src="js/component.js"></script>
+    <!-- <script type="text/javascript" src="js/component.js"></script> -->
     <script type="text/javascript" src="js/obstacle.js"></script>
     <script type="text/javascript" src="js/player.js"></script>
     <script type="text/javascript" src="js/game.js"></script>

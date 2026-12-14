@@ -5,11 +5,14 @@ body {
 
 #game-intro {
   padding: 20px 0px;
+  background-color: red
 }
 .game-intro p {
   font-size: 18px;
   font-family: "Bitcount Grid Single";
 }
+
+
 
 
 
@@ -22,13 +25,11 @@ body {
 
 #game-screen {
   display: none;
-  align-content: center;
-  padding: 20px 0px;
+  position: relative; 
   overflow: hidden;
-  position: relative;
-  background-image: url(../images/road.png);
+  height: 400px;
+  background-image: url(../images/vigvam.jpg);
   background-size: cover;
-  animation: slide 5s linear infinite;
 }
 
 
