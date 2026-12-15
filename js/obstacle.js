@@ -26,7 +26,7 @@ class Obstacle {
   }
 
   move() {
-    // Move the obstacle down by 3px
+    // if () {}
     this.top += 3;
     // Update the obstacle's position on the screen
     this.updatePosition();

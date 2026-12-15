@@ -12,41 +12,41 @@
             font-size: 22px;
         }
     </style>
-    <title>Damn Good Coffee</title>
+    <title>Damn Good Catch</title>
 </head>
 
 <body>
     <main>
-        <div id="game-intro">
-            <h1>It's a Damn Good Coffee!</h1>
-            <p>Instructions:</p>
-            <p>
-            <ol>
-                <li> hfg</li>
-                <li> hgj</li>
-                <li>kjkk </li>
-            </ol>
-            </p>
-
-            <form id="intro-form">
-                <label for="player-name">Your name, Agent:</label>
-                <input type="text" id="player-name" maxlength="15">
-                <button id="start-button" type="submit">Start</button>
-            </form>
-
-        </div>
         <div id="game-container">
-            <div id="game-screen"> </div>
+        <div id="game-intro" class="screen">
+            <img src="./images/coffee.png" alt="" class="logo-img" />
+            <h1>It's a Damn Good Catch!</h1>
+            <h2>Instructions:</h2>
+            <ol>
+                <li> Use ← and → to move the Agent.</li>
+                <li> Catch coffee for 2 points and pie for 1 point.</li>
+                <li>Avoid the fire, which costs you a life.</li>
+                <li>Reach 20 points to win!</li>
+            </ol>
+              <br/>
+                <button id="start-button" >Start</button>
+           
         </div>
 
+        <div id="game-screen" class="screen">
+            <p id = "score"></p>
+            <p id = "lives"></p>
         </div>
-        <div id="game-end-won">
+
+        <div id="end-screen-won" class="screen">
             <h1>Damn fine job, Agent!</h1>
-            <button id="restart-button">Restart</button>
+            <button id="restart-button-won">Restart</button>
         </div>
-        <div id="game-end-lost">
+        <div id="end-screen-lost" class="screen">
             <h1> Maybe next time, Agent...</h1>
-            <button id="restart">Restart</button>
+            <button id="restart-button-lost">Restart</button>
+        </div>
+
         </div>
 
     </main>

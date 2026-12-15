@@ -7,9 +7,10 @@ class Player {
     this.height = height;
     this.directionX = 0;
     this.speed = 5;
-    this.element = document.createElement("img");
 
-    this.element.src = imgSrc;
+    this.element = document.createElement("div");
+    this.element.classList.add("player");
+    this.element.style.backgroundImage = `url(${imgSrc})`;
     this.element.style.position = "absolute";
     this.element.style.width = `${width}px`;
     this.element.style.height = `${height}px`;
@@ -19,7 +20,6 @@ class Player {
     this.gameScreen.appendChild(this.element);
   }
    move() {
-    console.log("move", this.directionX, this.left, this.gameScreen.offsetWidth);
     this.left += this.directionX * this.speed;
 
     // Ensure the player's car stays within the game screen
@@ -29,8 +29,21 @@ class Player {
     if (this.left > this.gameScreen.offsetWidth - this.width - 10) {
       this.left = this.gameScreen.offsetWidth - this.width - 10;
     }
+
+    // Walking animation only while moving
+    if (this.directionX !== 0) {
+      this.element.classList.add("walking");
+    } else {
+      this.element.classList.remove("walking");
+    }
+
+    // Face left or right
+    if (this.directionX === -1) {
+      this.element.classList.add("facing-left");
+    } else if (this.directionX === 1) {
+      this.element.classList.remove("facing-left");
+    }
     this.updatePosition();
-    console.log("move", this.directionX);
   }
    
 
@@ -38,22 +51,21 @@ class Player {
     const playerRect = this.element.getBoundingClientRect();
     const obstacleRect = obstacle.element.getBoundingClientRect();
 
-   return (
+   if (
       playerRect.left < obstacleRect.right &&
       playerRect.right > obstacleRect.left &&
       playerRect.top < obstacleRect.bottom &&
       playerRect.bottom > obstacleRect.top
      
-    );
-    if (collided) {
-    console.log("Collision with", obstacle.type);
+    ){
+      console.log("Crash!");
+
+      return true;
+    } else {
+      return false; 
   }
 
-  return collided;g 
-    
-  }
-
-   
+}
 
    updatePosition() {
    this.element.style.left = `${this.left}px`;
