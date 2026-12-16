@@ -6,7 +6,7 @@ class Player {
     this.width = width;
     this.height = height;
     this.directionX = 0;
-    this.speed = 5;
+    this.speed = 10;
 
     this.element = document.createElement("div");
     this.element.classList.add("player");
@@ -22,7 +22,7 @@ class Player {
    move() {
     this.left += this.directionX * this.speed;
 
-    // Ensure the player's car stays within the game screen
+    // Ensure the player stays within the game screen
     if (this.left < 10) {
       this.left = 10;
     }

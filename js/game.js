@@ -4,6 +4,7 @@ class Game {
         this.gameScreen = document.getElementById("game-screen");
         this.endScreenWon = document.getElementById("end-screen-won")
         this.endScreenLost = document.getElementById("end-screen-lost")
+        this.score = document.getElementById("score")
         this.height = 560;
         this.width = 600;
         this.player = new Player(
@@ -15,8 +16,9 @@ class Game {
             "./images/cooper.png"
         );
         this.obstacles = [];
+        this.scoreText = document.getElementById("score");
         this.score = 0;
-        this.scoreText;
+        this.livesText = document.getElementById("lives-count");
         this.lives = 3;
         this.gameOver = false;
         this.gameIntervalId;
@@ -28,9 +30,11 @@ class Game {
         // this.gameScreen.style.width = `${this.width}px`;
         this.startScreen.style.display = "none";
         this.gameScreen.style.display = "block";
-        this.gameIntervalId = setInterval(() => {
-            this.gameLoop()
-        }, this.gameLoopFrequency)
+        this.scoreText.textContent += (` ${this.score}`)
+        this.livesText.textContent += (` ${this.lives}`)
+            this.gameIntervalId = setInterval(() => {
+                this.gameLoop()
+            }, this.gameLoopFrequency)
     }
 
     gameLoop() {
@@ -44,51 +48,48 @@ class Game {
     }
 
     update() {
-        //this.player.move()
+        this.player.move()
 
         for (let i = 0; i < this.obstacles.length; i++) {
             const obstacle = this.obstacles[i];
             obstacle.move();
-            if (this.player.didCollide(obstacle) && obstacle.type === "fire") {
+            if (this.player.didCollide(obstacle) ) {
                 obstacle.element.remove();
                 this.obstacles.splice(i, 1);
+                i--;
+                
+                if (obstacle.type === "coffee") {
+                this.score += 2;
+                this.scoreText.textContent = (` ${this.score}`)
+                } 
+                else if (obstacle.type === "pie") {
+                this.score += 1;
+                this.scoreText.textContent = (` ${this.score}`)
+                } 
+                else if (obstacle.type === "fire") {
                 this.lives--;
-                i--;
-                console.log(this.lives)
-            }
-            else if (this.player.didCollide(obstacle) && obstacle.type === "coffee") {
-                obstacle.element.remove();
-                this.obstacles.splice(i, 1);
-                i--;
-                this.score + 2;
-                // this.scoreText.setText(`Points: ${this.score}`)
-            }
-            else if (this.player.didCollide(obstacle) && obstacle.type === "pie") {
-                obstacle.element.remove();
-                this.obstacles.splice(i, 1);
-                i--;
-                this.score++;
-                // this.scoreText.setText(`Points: ${this.score}`)
+                this.livesText.textContent = (` ${this.lives}`)
+                }
             }
             else if (obstacle.top > this.height) {
                 obstacle.element.remove();
                 this.obstacles.splice(i, 1);
                 i--;
             }
+            
+            
             if (Math.random() > 0.98 && this.obstacles.length < 1) {
                 this.obstacles.push(new Obstacle(this.gameScreen));
             }
         }
 
         if (this.lives === 0) {
-            this.endScreenLost
+            this.endGame();
         }
         if (Math.random() > 0.98 && this.obstacles.length < 1) {
             this.obstacles.push(new Obstacle(this.gameScreen));
         }
-        if (this.lives <= 0) {
-            this.endGame();
-        }
+        
     }
 
     endGame() {
