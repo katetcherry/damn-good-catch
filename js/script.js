@@ -9,24 +9,24 @@ window.onload = function () {
         startGame();
     })
 
-    restartButtonWon.addEventListener("click", function () {
-        restartGame();
+    restartButtonWon.addEventListener("click", function (event) {
+        event.preventDefault();
+        startGame();
     })
 
-    restartButtonLost.addEventListener("click", function () {
-        restartGame();
+    restartButtonLost.addEventListener("click", function (event) {
+        event.preventDefault(); 
+        startGame();
     })
 
     function startGame() {
-        console.log("start game")
         game = new Game
-
         game.start()
     }
 
-    function restartGame() {
-        location.reload()
-    }
+    // function restartGame() {
+    //     startGame()
+    // }
 
     function handleKeydown(event) {
         const key = event.key;

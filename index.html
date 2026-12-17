@@ -18,34 +18,39 @@
 <body>
     <main>
         <div id="game-container">
-        <div id="game-intro" class="screen">
-            <img src="./images/coffee.png" alt="" class="logo-img" />
-            <h1>It's a Damn Good Catch!</h1>
-            <h2>Instructions:</h2>
-            <ol>
-                <li> Use ← and → to move the Agent.</li>
-                <li> Catch coffee for 2 points and pie for 1 point.</li>
-                <li>Avoid the fire, which costs you a life.</li>
-                <li>Reach 20 points to win!</li>
-            </ol>
-              <br/>
-                <button id="start-button" >Start</button>
-           
-        </div>
+            <div id="game-intro" class="screen">
+                <img src="./images/coffee.png" alt="" class="logo-img" />
+                <h1>It's a Damn Good Catch!</h1>
+                <h2>Instructions:</h2>
+                <ol>
+                    <li> Use ← and → to move the Agent.</li>
+                    <li> Catch coffee for 2 points and pie for 1 point.</li>
+                    <li>Avoid the fire, which costs you a life.</li>
+                    <li>Reach 20 points to win!</li>
+                </ol>
+                <br />
+                <button id="start-button">Start</button>
 
-        <div id="game-screen" class="screen">
-            <p id = "points">Points:<ins id = "score"></ins></p>
-            <p id = "lives">Lives:<ins id = "lives-count"></ins></p>
-        </div>
+            </div>
 
-        <div id="end-screen-won" class="screen">
-            <h1>Damn fine job, Agent!</h1>
-            <button id="restart-button-won">Restart</button>
-        </div>
-        <div id="end-screen-lost" class="screen">
-            <h1> Maybe next time, Agent...</h1>
-            <button id="restart-button-lost">Restart</button>
-        </div>
+            <div id="game-screen" class="screen">
+                <div id="hud">
+                    <p id="score">Points:<span id="score-count"></span></p>
+                    <p id="lives">Lives:<span id="lives-count"></span></p>
+                    <p id="timer">Time left:<span id="timer-count"></span></p>
+                </div>
+            </div>
+
+            <div id="end-screen-won" class="screen">
+                <h1>Damn fine job, Agent!</h1>
+                <p id="end-score">Your result:<ins id="end-score-count"></ins></p>
+
+                <button id="restart-button-won">Restart</button>
+            </div>
+            <div id="end-screen-lost" class="screen">
+                <h1> Maybe next time, Agent...</h1>
+                <button id="restart-button-lost">Restart</button>
+            </div>
 
         </div>
 

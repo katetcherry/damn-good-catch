@@ -5,9 +5,9 @@ class Obstacle {
     this.top = 0;
     this.width = 48;
     this.height = 48;
-    const types = ["coffee", "pie", "fire"];
-    const randomIndex = Math.floor(Math.random() * types.length);
-    this.type = types[randomIndex];
+    const typesArr = ["coffee", "coffee", "pie", "pie", "pie", "pie", "fire", "fire", "fire", "fire", "fire", "fire", "fire"];
+    const randomIndex = Math.floor(Math.random() * typesArr.length);
+    this.type = typesArr[randomIndex];
     this.element = document.createElement("img");
     this.element.src = `./images/${this.type}.png`;
     this.element.style.position = "absolute";
@@ -26,8 +26,16 @@ class Obstacle {
   }
 
   move() {
-    // if () {}
-    this.top += 3;
+    if (this.type === "coffee" ) {
+    this.top += 6;
+    }
+    else if (this.type === "pie" ) {
+    this.top += 5;
+    }
+    else  {
+    this.top += 7;
+    }
+    
     // Update the obstacle's position on the screen
     this.updatePosition();
   }

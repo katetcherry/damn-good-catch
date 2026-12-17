@@ -55,7 +55,9 @@ body {
     text-align: left;
 }
 
-#start-button {
+#start-button,
+#restart-button-won,
+#restart-button-lost {
     background-color: #F2E8D5;
     color: #1A1418;
     font-family: inherit;
@@ -68,7 +70,9 @@ body {
 
 }
 
-#start-button:hover {
+#start-button:hover,
+#restart-button-won:hover,
+#restart-button-lost:hover {
     background-color: #F5C542;
 }
 
@@ -80,16 +84,26 @@ body {
     display: none;
 }
 
-#points,
 #score,
+#score-count,
 #lives,
-#lives-count
- {
-    text-align: left;
+#lives-count,
+#timer,
+#timer-count #end-score,
+#end-score-count {
+    text-align: center;
     color: #F2E8D5;
 }
 
+#hud {
+    position: absolute, 0, 0;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 30px;
 
+}
 
 .player {
     background-size: 384px 192px;
