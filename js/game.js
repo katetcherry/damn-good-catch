@@ -121,7 +121,7 @@ class Game {
 
         }
 
-        if (this.lives === 0) {
+        if (this.lives <= 0) {
             this.endGame();
         }
         this.frameCount++;
