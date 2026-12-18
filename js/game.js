@@ -28,7 +28,7 @@ class Game {
         this.gameLoopFrequency = Math.round(1000 / 60);
         this.frameCount = 0;   // counts frames since the last object
         this.spawnEvery = 40;
-        this.timeLeft = 20; // seconds
+        this.timeLeft = 120; // seconds
         this.timerText = document.getElementById("timer-count")
         this.introSound = new Audio("./sounds/theme1.m4a")
         this.introSound.loop = true;
