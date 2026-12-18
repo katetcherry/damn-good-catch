@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./styles/style.css" />
+    <link rel="icon" type="image/png" href="./images/coffee.png">
+    <link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Single&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Bitcount Grid Single';
+            font-size: 22px;
+        }
+    </style>
+    <title>Damn Good Catch</title>
+</head>
+
+<body>
+    <main>
+        <div id="game-container">
+            <div id="game-intro" class="screen">
+                <button id="sound-button"><img src = "./images/sound-off.png" class = "sound-img"></button>
+                <div class="logo-row">
+                <img src="./images/coffee-logo.gif" alt="coffe-logo" class="coffee-logo">
+                <img src="./images/pie.png" alt="pie-logo" class = "pie-logo"> 
+                </div>
+                <h1>It's a Damn<br>Good Catch!</h1>
+                <h3>Instructions:</h3>
+                <ol>
+                    <li> Use ← and → to move the Agent.</li>
+                    <li> Catch coffee for 2 points and pie for 1 point.</li>
+                    <li>Avoid the fire, which costs you a life.</li>
+                    <li>Stay alive for 2 minutes to win!</li>
+                </ol>
+                <br />
+                <button id="start-button">Start</button>
+
+            </div>
+
+            <div id="game-screen" class="screen">
+                <div id="hud">
+                    <p id="score">Points:<span id="score-count"></span></p>
+                    <p id="lives">Lives:<span id="lives-count"></span></p>
+                    <p id="timer">Time left:<span id="timer-count"></span></p>
+                </div>
+            </div>
+
+            <div id="end-screen-won" class="screen">
+                <h1>Damn fine job, Agent!</h1>
+                <img src="./images/coffee-logo.gif" alt="coffe-logo" class="coffee-logo">
+                <div class="results">
+                <h2 id="end-score">Your result:<span id="end-score-count"> </span></h2>
+                <h2 id="best-score">Best: <span id="high-score-won"></span></h2>
+                </div>
+
+                <button id="restart-button-won">Restart</button>
+            </div>
+            <div id="end-screen-lost" class="screen">
+                <h1> Maybe next time, <br> Agent... <br>:(</h1>
+                <button id="restart-button-lost">Restart</button>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script type="text/javascript" src="js/obstacle.js"></script>
+    <script type="text/javascript" src="js/player.js"></script>
+    <script type="text/javascript" src="js/game.js"></script>
+    <script type="text/javascript" src="js/script.js"></script>
+
+</body>
+
+</html>
