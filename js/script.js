@@ -2,20 +2,39 @@ window.onload = function () {
     const startButton = document.getElementById("start-button")
     const restartButtonWon = document.getElementById("restart-button-won")
     const restartButtonLost = document.getElementById("restart-button-lost")
+    const soundButton = document.getElementById("sound-button");
+    const soundIcon = document.querySelector(".sound-img");
     let game;
+    const introSound = new Audio("./sounds/theme1.m4a")
+    const gameSound = new Audio("./sounds/theme2.m4a")
+    introSound.loop = true
 
     startButton.addEventListener("click", function (event) {
         event.preventDefault();
+        introSound.pause()
         startGame();
     })
 
+
+    soundButton.addEventListener("click", function () {
+    if (introSound.paused) {
+        introSound.play();
+        soundIcon.src = "./images/sound-on.png";
+    } else {
+        introSound.pause();
+        soundIcon.src = "./images/sound-off.png";
+    }
+});
+
     restartButtonWon.addEventListener("click", function (event) {
         event.preventDefault();
+        game.introSound.pause()
         startGame();
     })
 
     restartButtonLost.addEventListener("click", function (event) {
-        event.preventDefault(); 
+        event.preventDefault();
+        game.introSound.pause()
         startGame();
     })
 
@@ -23,10 +42,6 @@ window.onload = function () {
         game = new Game
         game.start()
     }
-
-    // function restartGame() {
-    //     startGame()
-    // }
 
     function handleKeydown(event) {
         const key = event.key;

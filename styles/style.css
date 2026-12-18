@@ -6,10 +6,7 @@ body {
     align-items: center;
     background-color: #111;
     text-align: center;
-
 }
-
-
 
 .screen {
     position: absolute;
@@ -23,7 +20,7 @@ body {
 
 
 #game-container {
-    width: 700px;
+    width: 800px;
     height: 650px;
     position: relative;
     overflow: hidden;
@@ -35,24 +32,39 @@ body {
     overflow: hidden;
     background-image: url(../images/vigvam.png);
     background-size: cover;
-    /* image-rendering: pixelated; */
 }
 
 #game-intro,
 #end-screen-won,
 #end-screen-lost {
-    padding: 20px;
     background-color: #B02028;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 100px;
+}
+#game-intro {
+    display: flex;
 }
 
-#game-intro p {
-    font-size: 18px;
-    font-family: "Bitcount Grid Single";
+#end-screen-won,
+#end-screen-lost {
+    display: none;
+}
+
+.coffee-logo,
+.pie-logo {
+    width: 48px;
+    height: 48px;
+    image-rendering: pixelated;
 }
 
 #game-intro ol {
-    display: inside-block;
+    display: inline-block;
+    list-style: square;
     text-align: left;
+    margin: 10px 0;
+    font-size: 0.9em
 }
 
 #start-button,
@@ -61,27 +73,50 @@ body {
     background-color: #F2E8D5;
     color: #1A1418;
     font-family: inherit;
-    border: 4px solid;
+    /* border: 4px solid;
     border-radius: 0;
-    box-shadow: 4px, 4px, 0, #1A1418;
+    box-shadow: 0 0 0 #1A1418; */
+    border: none;
+    margin: 4px;   
+    box-shadow:
+        0 -4px 0 0 #1A1418,  
+        0  4px 0 0 #1A1418, 
+        -4px 0 0 0 #1A1418,  
+        4px 0 0 0 #1A1418,  
+        8px 8px 0 0 rgba(0, 0, 0, 0.4);
     cursor: pointer;
-    padding: 32px, 48px;
     font-size: 1.6em;
 
 }
 
+#sound-button {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.sound-img {
+    width: 32px;
+    height: 32px;
+    image-rendering: pixelated;
+}
+
+
 #start-button:hover,
 #restart-button-won:hover,
 #restart-button-lost:hover {
-    background-color: #F5C542;
+    background-color: #b6ad9c;
 }
 
-#end-screen-won {
-    display: none;
-}
-
-#end-screen-lost {
-    display: none;
+#end-score,
+#best-score
+ {
+    color: #F2E8D5;
 }
 
 #score,
@@ -89,14 +124,21 @@ body {
 #lives,
 #lives-count,
 #timer,
-#timer-count #end-score,
+#timer-count,
+#end-score,
 #end-score-count {
     text-align: center;
     color: #F2E8D5;
 }
 
+.results p {
+    margin: 0;
+}
+
 #hud {
-    position: absolute, 0, 0;
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     box-sizing: border-box;
     display: flex;
@@ -106,11 +148,11 @@ body {
 }
 
 .player {
-    background-size: 384px 192px;
+    background-size: 320px 160px;
     /* 4 frames × 96px wide, 192px tall */
     background-repeat: no-repeat;
     image-rendering: pixelated;
-    background-position: -96px 0;
+    background-position: -80px 0;
 
 }
 
@@ -128,6 +170,6 @@ body {
     }
 
     to {
-        background-position: -384px 0;
+        background-position: -320px 0;
     }
 }

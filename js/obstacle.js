@@ -1,11 +1,11 @@
 class Obstacle {
   constructor(gameScreen) {
     this.gameScreen = gameScreen;
-    this.left = Math.floor(Math.random() * 300 + 70);
-    this.top = 0;
     this.width = 48;
     this.height = 48;
-    const typesArr = ["coffee", "coffee", "pie", "pie", "pie", "pie", "fire", "fire", "fire", "fire", "fire", "fire", "fire"];
+    this.top = 0;
+    this.left = Math.floor(Math.random() * (this.gameScreen.offsetWidth - this.width));
+    const typesArr = ["coffee", "coffee", "coffee", "coffee", "pie", "pie", "pie", "pie", "pie", "pie", "pie", "pie", "fire", "fire", "fire", "fire", "fire", "fire", "fire", "fire", "fire", "fire"];
     const randomIndex = Math.floor(Math.random() * typesArr.length);
     this.type = typesArr[randomIndex];
     this.element = document.createElement("img");

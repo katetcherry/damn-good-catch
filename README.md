@@ -1,7 +1,7 @@
-# damn-good-coffee
+# damn-good-catch
 pixel-art catcher arcade game with a vintage feel, built with vanilla JavaScript, HTML and CSS.
 
-A charismatic detective arrives in a quiet little town. He adores black coffee and cherry pie, but something strange is going on. Help him catch every treat falling from the sky while dodging the fire sent by the dark forces lurking behind the red curtains.
+A charismatic detective arrives in a quiet little town. He adores black coffee and cherry pie, but something strange is going on. Help him catch every treat while dodging the fire sent by the dark forces lurking behind the red curtains.
 
 Game screenshot
 
@@ -47,29 +47,11 @@ Open index.html in your browser.
 
 No installation or build step needed.
 
-Project structure
-├── index.html
-├── style.css
-├── script.js
-├── assets/
-│   ├── detective-walk.png
-│   ├── coffee.png
-│   ├── pie.png
-│   └── fire.png
-└── README.md
-What I learned
-Manipulating the DOM: creating, moving and removing elements
-Handling keyboard events
-Building a game loop
-Detecting collisions with getBoundingClientRect()
-Animating sprite sheets with CSS steps()
-Managing game state: score, lives, win and lose
 Future improvements
 Increasing difficulty as the game goes on
 High score saved in localStorage
-Sound effects and music
 Mobile touch controls
+
 Credits
 Character: FREE Fully Modular 32x64 Male Character by Tiago Patrício (check the license on the asset page)
-Coffee, pie and fire sprites: created for this project
-Background: built with CSS
+Background, coffee, pie and fire sprites: created for this project
